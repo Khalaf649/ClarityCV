@@ -8,11 +8,7 @@ ClarityCV is a modern, real-time computer vision workspace that bridges the gap 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](#)
 [![Demo](https://img.shields.io/badge/demo-video-orange.svg)](#)
 
-## Demo
 
-<img src="./assets/demo.gif" alt="Demo GIF" width="1000">
-
-<p>To see ClarityCV's processing engine in action, <a href="[INSERT_DRIVE_LINK_HERE]">click here for the full video demonstration</a>.</p>
 
 ## Screenshot Gallery
 
@@ -20,8 +16,7 @@ ClarityCV is a modern, real-time computer vision workspace that bridges the gap 
 
 These screenshots showcase the main ClarityCV workspace, designed for maximum visibility and effortless control:
 
-![Main Interface (Full Workspace)](./assets/Main%20UI.png)
-![Vision + Control Panel](./assets/Vision%20Panel.jpeg)
+![Main Interface (Full Workspace)](./assets/Dashboard.png)
 
 ---
 
