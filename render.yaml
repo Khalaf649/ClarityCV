@@ -1,0 +1,15 @@
+# Render Blueprint — deploys the all-in-one Dockerfile as a single free web service.
+# Deploy: https://render.com/deploy?repo=https://github.com/Khalaf649/ClarityCV
+services:
+  - type: web
+    name: claritycv
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Free instances have a fraction of a CPU; more threads won't help.
+      - key: SERVER_THREADS
+        value: "2"

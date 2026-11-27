@@ -23,3 +23,7 @@ Thumbs.db
 
 # Docs
 README.md
+# Python
+python_service/.venv/
+**/__pycache__/
+*.pyc
