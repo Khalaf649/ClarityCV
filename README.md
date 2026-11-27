@@ -24,10 +24,25 @@ These screenshots showcase the main ClarityCV workspace, designed for maximum vi
 
 ClarityCV includes an array of real-time viewers for deep visual analysis and transformation:
 
-- ![Source & Output Viewer](./assets/Input%20Output%20viewers.png)
-- ![Color Histogram (RGB/Grayscale)](./assets/Histogram%20viewers.png)
-- ![Feature Extraction (Corners & Edges)](./assets/Feature%20Map%20viewers.png)
-- ![Segmentation Masks](./assets/Segmentation%20viewers.png)
+**Spatial Filters** — original, noisy, and filtered images, plus Sobel edge maps (X, Y, combined)
+
+![Spatial Filters: noise, filtering and edge detection](./assets/spatial-filters.png)
+
+**Histogram & Equalization** — equalized image alongside its per-channel RGB histogram
+
+![Histogram and equalization](./assets/histogram.png)
+
+**Corner Detection** — Harris corners marked on the input image
+
+![Harris corner detection](./assets/corner-detection.png)
+
+**Advanced Segmentation** — K-means clustering, with the object in red and the background in green
+
+![K-means segmentation](./assets/segmentation.png)
+
+**Frequency Domain** — FFT spectrum and low-pass filtered result
+
+![Frequency domain low-pass filtering](./assets/frequency-filters.png)
 
 ---
 
@@ -38,7 +53,6 @@ Screens demonstrating our frictionless user interaction and workflow:
 - **Algorithm Selector (Filter / Equalize / Segment / Detect)** — Users can seamlessly switch between mathematical models optimized for different visual tasks.
 - **Histogram Equalization Enabled** — The pipeline automatically recalculates and balances pixel distributions for optimal image contrast.
 - **Custom Filter Controls (Add / Remove Kernels)** — Users can build a custom processing pipeline by tweaking individual convolution matrices.
-  - **Filter Configuration Window** — ![Add Filters Window](./assets/Filters%20CRUD.png)
 - **Live Harris Corner Detection** — Displays interactive, real-time overlays mapping key structural corners. Can be **shown or hidden** instantly depending on user preference.
 - **Project Export / Reset** — Export your visual pipeline configurations or reset the workspace with a single click.
 
