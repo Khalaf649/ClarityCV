@@ -6,7 +6,7 @@ ClarityCV is a modern, real-time computer vision workspace that bridges the gap 
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](#)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](#)
-[![UI Preview](https://img.shields.io/badge/UI%20preview-Vercel-black.svg)](https://clarity-cv-khalaf649s-projects.vercel.app)
+[![UI Preview](https://img.shields.io/badge/UI%20preview-Vercel-black.svg)](https://clarity-cv.vercel.app)
 
 
 
@@ -99,7 +99,7 @@ It combines precise manual image processing tools with high-speed digital signal
 
 ## Live UI preview
 
-**https://clarity-cv-khalaf649s-projects.vercel.app**
+**https://clarity-cv.vercel.app**
 
 > [!IMPORTANT]
 > The Vercel deployment hosts **only the frontend UI**. It is **not connected to the backend**, so uploading an image and running an operation there will not produce output.
