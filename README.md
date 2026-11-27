@@ -6,7 +6,7 @@ ClarityCV is a modern, real-time computer vision workspace that bridges the gap 
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](#)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](#)
-[![Demo](https://img.shields.io/badge/demo-video-orange.svg)](#)
+[![UI Preview](https://img.shields.io/badge/UI%20preview-Vercel-black.svg)](https://clarity-cv-khalaf649s-projects.vercel.app)
 
 
 
@@ -87,30 +87,89 @@ It combines precise manual image processing tools with high-speed digital signal
 
 ---
 
-**Table of contents**
+## Table of contents
 
-- [Installation](#installation)
-- [Quick Start](#run)
-- [Usage](#usage)
-- [Project JSON Format](#project-json-format)
-- [Vision Endpoints](#vision-endpoints)
-- [Development & Contributing](#development--contributing)
+- [Live UI preview](#live-ui-preview)
+- [Run the full app with Docker (recommended)](#run-the-full-app-with-docker-recommended)
+- [Run as separate services (development)](#run-as-separate-services-development)
+- [Architecture](#architecture)
+- [Deploying](#deploying)
 
 ---
 
-# Installation
+## Live UI preview
 
-Prerequisites
+**https://clarity-cv-khalaf649s-projects.vercel.app**
 
-- Node.js (for the client frontend dev server)
-- Python 3.10+ with a virtual environment for the backend
-- A C++17 compiler (for compiling the native, high-speed matrix engine)
+> [!IMPORTANT]
+> The Vercel deployment hosts **only the frontend UI**. It is **not connected to the backend**, so uploading an image and running an operation there will not produce output.
+> To try the image processing, run the full app locally with Docker using the steps below. It takes one command.
 
-Install backend dependencies (from `Server` folder):
+---
 
-```powershell
-cd "ClarityCV\Server"
-python -m venv .venv
-& .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+## Run the full app with Docker (recommended)
+
+A single Docker image contains the whole project: the Next.js UI, the C++ (OpenCV) processing server and the Python (FastAPI) service.
+
+**Prerequisite:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+
+```bash
+git clone https://github.com/Khalaf649/ClarityCV.git
+cd ClarityCV
+
+# Build the all-in-one image (first build: ~15 min, later builds are cached)
+docker build -t claritycv .
+
+# Run it
+docker run --rm -p 7860:7860 claritycv
 ```
+
+Open **http://localhost:7860**, pick a tool from the sidebar, and click the image box to upload an image.
+
+- Use a different port: `docker run --rm -p 8000:8000 -e PORT=8000 claritycv`
+- Check that all services are up: `curl http://localhost:7860/api/health`
+- Stop it with `Ctrl+C`, or `docker stop <container-id>` if you ran it with `-d`
+
+---
+
+## Run as separate services (development)
+
+`docker-compose.yml` runs each service in its own container, which is handy when working on one of them:
+
+```bash
+docker compose up --build
+```
+
+| Service | URL |
+|---|---|
+| Frontend (UI) | http://localhost:3000 |
+| C++ backend | http://localhost:8080 |
+| Python service | http://localhost:8081 |
+
+To run the UI with hot reload, start the two backends with `docker compose up backend python_service`, then:
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:3000, proxies /api/* to localhost:8080 / :8081
+```
+
+---
+
+## Architecture
+
+```
+Browser ──► Next.js frontend ──/api/*──► C++ backend (OpenCV)     filters, edges, histogram, FFT,
+                                │                                  corners, SIFT, matching, contours, Hough
+                                └──────► Python service (FastAPI)  segmentation, thresholding, face recognition
+```
+
+The frontend proxies every `/api/*` request on the server side ([`frontend/next.config.ts`](frontend/next.config.ts)), so the browser only ever talks to one origin. The backend addresses come from `BACKEND_URL` and `PYTHON_SERVICE_URL`, which default to `localhost:8080` and `localhost:8081`.
+
+---
+
+## Deploying
+
+- **UI only (Vercel):** set the project's *Root Directory* to `frontend`. With no backend URLs configured, the UI loads but processing requests fail. This is the current public preview.
+- **Full app:** deploy the root `Dockerfile` to any container host (Render, Railway, Fly.io, Google Cloud Run, ...). It listens on `$PORT`. [`render.yaml`](render.yaml) is a ready-made blueprint for Render. On the free tier the service sleeps after 15 minutes idle and takes about a minute to wake.
+- **Vercel UI + hosted backends:** deploy `backend/` and `python_service/` as separate services, then set `BACKEND_URL` and `PYTHON_SERVICE_URL` in Vercel and redeploy. Next.js reads them at build time.
