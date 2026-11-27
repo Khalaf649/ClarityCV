@@ -22,7 +22,7 @@ export function CornerDetectionTab() {
   const [mode, setMode] = useState<CornerDetectionMode>("Harris");
   const [sigma, setSigma] = useState(1.0);
   const [windowSize, setWindowSize] = useState(3);
-  const [threshold, setThreshold] = useState(100);
+  const [threshold, setThreshold] = useState(0.5); // must stay within the slider range (0–5); R > 100 never fires
   const [k, setK] = useState(0.04);
 
   // Clear output when original image changes
@@ -70,7 +70,7 @@ export function CornerDetectionTab() {
     setMode("Harris");
     setSigma(1.0);
     setWindowSize(3);
-    setThreshold(100);
+    setThreshold(0.5);
     setK(0.04);
   };
 
